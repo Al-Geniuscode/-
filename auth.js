@@ -73,7 +73,10 @@
   })();
   if (messageForm) messageForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    try { await api("/messages", { method: "POST", body: JSON.stringify({ message: new FormData(messageForm).get("message") }) }); messageForm.reset(); status("messageStatus", "تم إرسال رسالتك إلى الأدمن.", "success"); }
+    try { await api("/messages", { method: "POST", body: JSON.stringify({ message: new FormData(messageForm).get("message") }) }); messageForm.reset(); status("messageStatus", "تم إرسال رسالتك إلى الأدمن.", "success");
+      const refreshed = await api("/messages/mine");
+      const list = $("conversationList");
+      if (list) list.innerHTML = refreshed.messages.map(m => '<div class="message-item"><strong>' + escapeHtml(m.sender_name) + '</strong><p>' + escapeHtml(m.body) + '</p><small>' + new Date(m.created_at).toLocaleString() + '</small></div>').join("") || "لا توجد رسائل بعد."; }
     catch (err) { status("messageStatus", err.message, "error"); }
   });
 
@@ -84,6 +87,16 @@
       const data = await api("/admin/overview");
       adminUsers.innerHTML = `<table class="data-table"><thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th></tr></thead><tbody>${data.users.map(u => `<tr><td>${escapeHtml(u.name)}</td><td>${escapeHtml(u.email)}</td><td>${u.role}</td></tr>`).join("")}</tbody></table>`;
       $("adminMessages").innerHTML = data.messages.map(m => `<div class="message-item"><b>${escapeHtml(m.sender_name)}</b> — محادثة #${m.conversation_id}<p>${escapeHtml(m.body)}</p><small>${new Date(m.created_at).toLocaleString()}</small></div>`).join("") || "لا توجد رسائل.";
+      const conversationSelect = $("adminConversationSelect");
+      if (conversationSelect) {
+        const conversations = [...new Map(data.messages.map(m => [m.conversation_id, m])).values()];
+        conversations.forEach(m => {
+          const option = document.createElement("option");
+          option.value = m.conversation_id;
+          option.textContent = "محادثة #" + m.conversation_id + " — " + m.sender_name;
+          conversationSelect.appendChild(option);
+        });
+      }
     } catch (e) { adminUsers.textContent = e.message; }
   })();
   const reply = $("adminReplyForm");
