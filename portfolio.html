@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>الأعمال | Al-Genius</title>
+
+    <meta name="description"
+        content="معرض أعمال ومشاريع Al-Genius مع تفاصيل كل مشروع وصوره وتقنياته.">
+
+    <meta name="theme-color" content="#101827">
+
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==============================
+           PROJECTS GRID
+        ============================== */
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            padding: 30px 0;
+            align-items: stretch;
+        }
+
+        /* ==============================
+           PROJECT CARD
+        ============================== */
+
+        .portfolio-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            border-radius: 18px;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-7px);
+        }
+
+        /* ==============================
+           PROJECT IMAGE
+        ============================== */
+
+        .portfolio-image {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #e8edf5;
+        }
+
+        .portfolio-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(16, 24, 39, 0) 55%,
+                rgba(16, 24, 39, 0.28) 100%
+            );
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.45s ease;
+        }
+
+        .portfolio-card:hover .portfolio-image img {
+            transform: scale(1.06);
+        }
+
+        .portfolio-card:hover .portfolio-image::after {
+            opacity: 0.75;
+        }
+
+        /* ==============================
+           PROJECT CONTENT
+        ============================== */
+
+        .portfolio-content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 22px;
+            gap: 13px;
+        }
+
+        .project-body h3 {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .project-body p {
+            margin: 0;
+            line-height: 1.9;
+            flex: 1;
+        }
+
+        .project-number {
+            font-size: 12px;
+        }
+
+        /* ==============================
+           PROJECT BUTTONS
+        ============================== */
+
+        .project-actions {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .project-actions .btn {
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            justify-content: center;
+        }
+
+        /* ==============================
+           TABLET
+        ============================== */
+
+        @media (max-width: 950px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px;
+            }
+        }
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media (max-width: 600px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                padding: 20px 0;
+            }
+
+            .portfolio-image {
+                height: 210px;
+            }
+
+            .portfolio-content {
+                padding: 18px;
+            }
+        }
+
+        /* تقليل الحركة لمن يفضل ذلك */
+        @media (prefers-reduced-motion: reduce) {
+            .portfolio-card,
+            .portfolio-image img,
+            .portfolio-image::after {
+                transition: none;
+            }
+
+            .portfolio-card:hover {
+                transform: none;
+            }
+
+            .portfolio-card:hover .portfolio-image img {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container header-inner">
+
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Al-Genius" class="site-logo">
+            </a>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="portfolio.html">الأعمال</a>
+                <a href="prices.html">الأسعار</a>
+                <a href="about.html">عن الشركة</a>
+                <a href="contact.html">تواصل معنا</a>
+                <a href="login.html">دخول</a>
+                <a href="register.html">إنشاء حساب</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="language-toggle" id="languageBtn" type="button">
+                    EN
+                </button>
+
+                <button class="theme-toggle-btn" id="themeBtn" type="button">
+                    ☾
+                </button>
+
+                <button class="menu-toggle" id="menuToggle"
+                    type="button" aria-label="القائمة">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="container mobile-menu" id="mobileMenu">
+
+            <a href="index.html">الرئيسية</a>
+            <a href="services.html">الخدمات</a>
+            <a href="portfolio.html">الأعمال</a>
+            <a href="prices.html">الأسعار</a>
+            <a href="about.html">عن الشركة</a>
+            <a href="contact.html">تواصل معنا</a>
+            <a href="login.html">دخول</a>
+            <a href="register.html">إنشاء حساب</a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- PAGE HERO -->
+        <section class="page-hero">
+
+            <div class="container">
+
+                <span class="badge">معرض المشاريع</span>
+
+                <h1>أعمال ومشاريع Al-Genius</h1>
+
+                <p>
+                    استكشف مجموعة من المواقع والتصميمات،
+                    وتعرّف على تفاصيل كل مشروع وتقنياته.
+                    النماذج الافتراضية موضّح أنها تجريبية.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section class="section">
+
+            <div class="container">
+
+                <div class="portfolio-grid" id="portfolioGrid">
+
+
+                    <!-- PROJECT 1: AL-GENIUS -->
+
+                    <article class="portfolio-card card reveal">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="assets/portfolio/al-genius.jpg.jpg.png"
+                                alt="معاينة موقع Al-Genius"
+                                loading="lazy">
+                        </div>
+
+                        <div class="portfolio-content project-body">
+
+                            <span class="project-number badge">
+                                مشروع من أعمالي
+                            </span>
+
+                            <h3>Al-Genius</h3>
+
+                            <p>
+                                موقع تعريفي لخدمات التصميم وتطوير المواقع،
+                                مع صفحات متعددة ودعم العربية والإنجليزية
+                                وتصميم متجاوب.
+                            </p>
+
+                            <div class="project-actions">
+
+                                <a class="btn btn-primary"
+                                    href="https://al-geniuscode.github.io/-/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    زيارة الموقع ↗
+                                </a>
+
+                                <a class="btn btn-secondary"
+                                    href="project-al-genius.html">
+                                    تفاصيل المشروع ←
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 2: AL-YOUSSEF -->
+
+                    <article class="portfolio-card card reveal">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="assets/portfolio/al-youssef.jpg.jpg.png"
+                                alt="معاينة موقع اليوسف للحاسبات والتوريدات"
+                                loading="lazy">
+                        </div>
+
+                        <div class="portfolio-content project-body">
+
+                            <span class="project-number badge">
+                                مشروع من أعمالي
+                            </span>
+
+                            <h3>اليوسف للحاسبات والتوريدات</h3>
+
+                            <p>
+                                موقع لنشاط متخصص في الحاسبات والشبكات
+                                والكاميرات والطابعات وخدمات الصيانة.
+                            </p>
+
+                            <div class="project-actions">
+
+                                <a class="btn btn-primary"
+                                    href="https://al-youssef-computers-supplies.github.io/-/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    زيارة الموقع ↗
+                                </a>
+
+                                <a class="btn btn-secondary"
+                                    href="project-alyoussef-computers.html">
+                                    تفاصيل المشروع ←
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 3: NOQTET THIQA -->
+
+                    <article class="portfolio-card card reveal">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="assets/portfolio/noqtet-thiqa.jpg.png"
+                                alt="معاينة موقع نقطة ثقة"
+                                loading="lazy">
+                        </div>
+
+                        <div class="portfolio-content project-body">
+
+                            <span class="project-number badge">
+                                مشروع من أعمالي
+                            </span>
+
+                            <h3>نقطة ثقة</h3>
+
+                            <p>
+                                موقع تعريفي لخدمة أو علامة تجارية،
+                                مع عرض المزايا والمعلومات وطرق التواصل.
+                            </p>
+
+                            <div class="project-actions">
+
+                                <a class="btn btn-primary"
+                                    href="https://noktathiqa-hub.github.io/-/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    زيارة الموقع ↗
+                                </a>
+
+                                <a class="btn btn-secondary"
+                                    href="project-noqtet-thiqa.html">
+                                    تفاصيل المشروع ←
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 4: DOKAN AL SAADA -->
+
+                    <article class="portfolio-card card reveal">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="assets/portfolio/dokan-al-saada.jpg.jpg.png"
+                                alt="معاينة متجر دكان السعادة"
+                                loading="lazy">
+                        </div>
+
+                        <div class="portfolio-content project-body">
+
+                            <span class="project-number badge">
+                                مشروع من أعمالي
+                            </span>
+
+                            <h3>دكان السعادة</h3>
+
+                            <p>
+                                متجر إلكتروني لعرض المنتجات والتصنيفات،
+                                مع تصميم صفحات المنتجات وتفاصيلها.
+                            </p>
+
+                            <div class="project-actions">
+
+                                <a class="btn btn-primary"
+                                    href="https://dokant-alsaada.github.io/Dokant-Alsaada/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    زيارة الموقع ↗
+                                </a>
+
+                                <a class="btn btn-secondary"
+                                    href="project-dukkan-saada.html">
+                                    تفاصيل المشروع ←
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 5: NOVA CAFE -->
+
+                    <article class="portfolio-card card reveal">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="assets/portfolio/nova-cafe.webp.png"
+                                alt="معاينة تصميم Nova Cafe"
+                                loading="lazy">
+                        </div>
+
+                        <div class="portfolio-content project-body">
+
+                            <span class="project-number badge">
+                                نموذج تجريبي افتراضي
+                            </span>
+
+                            <h3>Nova Café</h3>
+
+                            <p>
+                                تصميم تجريبي لمقهى افتراضي،
+                                يعرض قائمة المشروبات والفروع
+                                وساعات العمل وطرق التواصل.
+                            </p>
+
+                            <div class="project-actions">
+
+                                <a class="btn btn-secondary"
+                                    href="project-nova-cafe-demo.html">
+                                    تفاصيل المشروع ←
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 6: PIXEL STORE -->
+
+                    <article class="portfolio-card card reveal">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="assets/portfolio/pixel-store.webp.png"
+                                alt="معاينة تصميم Pixel Store"
+                                loading="lazy">
+                        </div>
+
+                        <div class="portfolio-content project-body">
+
+                            <span class="project-number badge">
+                                نموذج تجريبي افتراضي
+                            </span>
+
+                            <h3>Pixel Store</h3>
+
+                            <p>
+                                واجهة متجر افتراضي للإكسسوارات التقنية،
+                                مع تصنيفات وبطاقات منتجات وصفحات تفاصيل.
+                            </p>
+
+                            <div class="project-actions">
+
+                                <a class="btn btn-secondary"
+                                    href="project-pixel-store-demo.html">
+                                    تفاصيل المشروع ←
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 7: BRIGHT ACADEMY -->
+
+                    <article class="portfolio-card card reveal">
+
+                        <div class="portfolio-image">
+                            <img
+                                src="assets/portfolio/bright-academy.webp.png"
+                                alt="معاينة تصميم Bright Academy"
+                                loading="lazy">
+                        </div>
+
+                        <div class="portfolio-content project-body">
+
+                            <span class="project-number badge">
+                                نموذج تجريبي افتراضي
+                            </span>
+
+                            <h3>Bright Academy</h3>
+
+                            <p>
+                                موقع تعريفي لأكاديمية افتراضية،
+                                يعرض البرامج التعليمية والمدربين
+                                ونموذج التسجيل.
+                            </p>
+
+                            <div class="project-actions">
+
+                                <a class="btn btn-secondary"
+                                    href="project-bright-academy-demo.html">
+                                    تفاصيل المشروع ←
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <a class="logo" href="index.html">
+                        <img src="logo.png" alt="Al-Genius" class="site-logo">
+                    </a>
+
+                    <p>
+                        نحوّل الأفكار إلى تجارب رقمية واضحة
+                        وسريعة ومصممة حول احتياجك.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <div class="footer-title">روابط سريعة</div>
+
+                    <p><a href="services.html">الخدمات</a></p>
+                    <p><a href="portfolio.html">الأعمال</a></p>
+                    <p><a href="prices.html">الأسعار</a></p>
+
+                </div>
+
+                <div>
+
+                    <div class="footer-title">تواصل</div>
+
+                    <p><a href="contact.html">تواصل معنا</a></p>
+
+                    <p>
+                        <a href="mailto:yousefahmedsamir089@gmail.com">
+                            البريد الإلكتروني
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-extra">
+
+                <a href="faq.html">الأسئلة الشائعة</a> ·
+                <a href="privacy.html">الخصوصية</a> ·
+                <a href="terms.html">الشروط</a>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Al-Genius — جميع الحقوق محفوظة.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop"
+        aria-label="العودة للأعلى">
+        ↑
+    </button>
+
+
+    <!-- SCRIPTS -->
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script src="api-config.js"></script>
+    <script src="auth-gate.js"></script>
+
+</body>
+</html>

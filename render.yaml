@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: al-genius-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    disk:
+      name: al-genius-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/algenius.sqlite
+      - key: ADMIN_NAME
+        value: Youssef
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGINS
+        value: https://al-geniuscode.github.io
