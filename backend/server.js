@@ -15,6 +15,7 @@ const nodemailer = require('nodemailer');
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const isProduction = process.env.NODE_ENV === 'production';
+if (isProduction && !process.env.SESSION_SECRET) throw new Error('SESSION_SECRET must be configured in production.');
 const origins = (process.env.FRONTEND_ORIGINS || 'http://127.0.0.1:5500,http://localhost:5500').split(',').map(x => x.trim());
 const dbPath = path.resolve(process.env.DB_PATH || './data/algenius.sqlite');
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
